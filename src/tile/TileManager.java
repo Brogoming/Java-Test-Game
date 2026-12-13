@@ -41,7 +41,7 @@ public class TileManager {
 	 */
 	public void getTileImage() {
 
-		// Place holder tiles 0-10
+		// Placeholder tiles 0-10
 		for ( int i = 0; i < 11; i++ ) {
 			setup(i, "grass00", false);
 		}

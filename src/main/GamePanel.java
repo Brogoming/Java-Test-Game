@@ -12,6 +12,7 @@ import java.util.Comparator;
 /**
  * The main game panel serving as the primary rendering surface, game loop controller,
  * and central hub for all core game systems.
+ * JPanel - Used to group and organize GUI components inside a window like a JFrame
  */
 public class GamePanel extends JPanel implements Runnable {
 
@@ -19,7 +20,7 @@ public class GamePanel extends JPanel implements Runnable {
 	// Screen Settings
 	// -------------------------------------------------------------------------
 	final int originalTileSize = 16;                         // Base tile size in pixels before scaling (16x16)
-	final int scale = 3;                                     // Scale multiplier applied to the original tile size
+	final int scale = 3;                                     // Scale multiplier applied to the original tile size, screens are fairly big so this helps us actually see the screen
 	public final int tileSize = originalTileSize * scale;    // Effective tile size after scaling (48x48 pixels)
 	public final int maxScreenCol = 16;                      // Number of tile columns visible on screen at once
 	public final int maxScreenRow = 12;                      // Number of tile rows visible on screen at once
@@ -178,7 +179,7 @@ public class GamePanel extends JPanel implements Runnable {
 	 */
 	@Override
 	public void paintComponent( Graphics g ) {
-		super.paintComponent(g);
+		super.paintComponent(g); // Refers to the parent class of JPanel
 		Graphics2D g2 = (Graphics2D) g; // Cast to Graphics2D for enhanced rendering control
 
 		// Debug: record draw start time if debug mode is active
@@ -244,8 +245,8 @@ public class GamePanel extends JPanel implements Runnable {
 	 */
 	public void playMusic() {
 		music.setFile(0);
-		music.play();
-		music.loop();
+//		music.play();
+//		music.loop();
 	}
 
 	/**

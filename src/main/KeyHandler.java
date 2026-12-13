@@ -101,13 +101,13 @@ public class KeyHandler implements KeyListener {
 				// In each of these we can put specific player stats
 				if ( gamePanel.ui.commandNumber == 0 ) { // Fighter Class
 					gamePanel.gameState = GameState.Play;
-//						gamePanel.playMusic();
+					gamePanel.playMusic();
 				} else if ( gamePanel.ui.commandNumber == 1 ) { // Wizard Class
 					gamePanel.gameState = GameState.Play;
-//						gamePanel.playMusic();
+					gamePanel.playMusic();
 				} else if ( gamePanel.ui.commandNumber == 2 ) { // Ranger Class
 					gamePanel.gameState = GameState.Play;
-//						gamePanel.playMusic();
+					gamePanel.playMusic();
 				} else if ( gamePanel.ui.commandNumber == 3 ) gamePanel.ui.titleScreenState = 0; // Back
 			}
 		}
@@ -149,7 +149,7 @@ public class KeyHandler implements KeyListener {
 	private void pauseState( int code ) {
 		if ( code == KeyEvent.VK_ESCAPE ) {
 			gamePanel.gameState = GameState.Play;
-//				gamePanel.playMusic();
+			gamePanel.playMusic();
 		}
 	}
 

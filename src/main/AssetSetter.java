@@ -2,6 +2,7 @@ package main;
 
 import entity.enemies.MON_GreenSlime;
 import entity.npcs.NPC_OldMan;
+import entity.objects.OBJ_Door;
 
 /**
  * Responsible for placing all interactable objects into the game world at their designated positions.
@@ -25,9 +26,9 @@ public class AssetSetter {
 	 * TODO: Find a better way to load objects rather than manually setting each one, perhaps via an object map file.
 	 */
 	public void setObjects() {
-		//		gamePanel.objs[0] = new OBJ_Door(gamePanel);
-		//		gamePanel.objs[0].worldX = gamePanel.tileSize * 21;
-		//		gamePanel.objs[0].worldY = gamePanel.tileSize * 22;
+		gamePanel.objs[0] = new OBJ_Door(gamePanel);
+		gamePanel.objs[0].worldX = gamePanel.tileSize * 21;
+		gamePanel.objs[0].worldY = gamePanel.tileSize * 22;
 	}
 
 	/**

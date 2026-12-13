@@ -20,9 +20,9 @@ public class UI {
 	// -------------------------------------------------------------------------
 	// Fonts
 	// -------------------------------------------------------------------------
-	Font arial30;  // Used for dialogue text inside sub-windows
-	Font arial40;  // Used for standard HUD elements and general UI text
-	Font arial80B; // Large bold font used for the pause screen and end screens
+	Font arial10;  // Used for dialogue text inside sub-windows
+	Font arial12;  // Used for standard HUD elements and general UI text
+	Font arial26B; // Large bold font used for the pause screen and end screens
 
 	// -------------------------------------------------------------------------
 	// Message State
@@ -54,9 +54,9 @@ public class UI {
 	public UI( GamePanel gamePanel ) {
 		this.gamePanel = gamePanel;
 
-		arial30 = new Font("Arial", Font.PLAIN, 30); // Dialogue text font
-		arial40 = new Font("Arial", Font.PLAIN, 40); // Standard HUD font
-		arial80B = new Font("Arial", Font.BOLD, 80); // Bold font for pause and end screens
+		arial10 = new Font("Arial", Font.PLAIN, 10 * gamePanel.scale); // Dialogue text font
+		arial12 = new Font("Arial", Font.PLAIN, 12 * gamePanel.scale); // Standard HUD font
+		arial26B = new Font("Arial", Font.BOLD, 26 * gamePanel.scale); // Bold font for pause and end screens
 
 		// Load heart sprite variants from the shared heart object
 		Entity heart = new OBJ_Heart(gamePanel);
@@ -72,7 +72,7 @@ public class UI {
 	 */
 	public void draw( Graphics2D g2 ) {
 		this.g2 = g2;
-		g2.setFont(arial80B);
+		g2.setFont(arial26B);
 		g2.setColor(Color.white);
 
 		if ( gamePanel.gameState == GameState.Title ) drawTitleScreen();
@@ -210,7 +210,7 @@ public class UI {
 			g2.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
 
 			// Title
-			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
+			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 32 * gamePanel.scale));
 			String title = "Java Test Game";
 			int x = getCenterX(title);
 			int y = gamePanel.tileSize * 3;
@@ -227,7 +227,7 @@ public class UI {
 			g2.drawImage(gamePanel.player.down1, x, y, gamePanel.tileSize * 2, gamePanel.tileSize * 2, null);
 
 			// Menu options — ">" cursor drawn one tile to the left of the selected item
-			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 48F));
+			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 16 * gamePanel.scale));
 
 			String menuText = "New Game";
 			x = getCenterX(menuText);
@@ -248,7 +248,7 @@ public class UI {
 			if ( commandNumber == 2 ) g2.drawString(">", x - gamePanel.tileSize, y);
 		} else if ( titleScreenState == 1 ) {
 			g2.setColor(Color.white);
-			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 42F));
+			g2.setFont(g2.getFont().deriveFont(Font.BOLD, 16 * gamePanel.scale));
 
 			String text = "Select your class";
 			int x = getCenterX(text);
@@ -257,7 +257,7 @@ public class UI {
 
 			// Class options — left-aligned to a fixed X rather than centered
 			x = (gamePanel.screenWidth / 2) - (gamePanel.tileSize * 2);
-			y += gamePanel.tileSize * 3;
+			y += gamePanel.tileSize;
 
 			text = "Fighter";
 			g2.drawString(text, x, y);
@@ -293,14 +293,14 @@ public class UI {
 		drawSubWindow(x, y, width, height);
 
 		if ( currentDialogue != null ) {
-			g2.setFont(arial30);
+			g2.setFont(arial10);
 			x += gamePanel.tileSize / 2;
 			y += gamePanel.tileSize;
 
 			// Render each line separately to support multi-line dialogue using \n
 			for ( String line : currentDialogue.split("\n") ) {
 				g2.drawString(line, x, y);
-				y += arial30.getSize() + 10; // Offset Y by font size + padding for each new line
+				y += arial10.getSize() + 10; // Offset Y by font size + padding for each new line
 			}
 		}
 	}

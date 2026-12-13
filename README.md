@@ -26,3 +26,7 @@ Tutorial Playlist: https://www.youtube.com/playlist?list=PL_QPQmz5C6WUF-pOQDsbsK
     - Events
     - Save/Load
     - Ending screen
+
+## Game Panel
+
+##  
